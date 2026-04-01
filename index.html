@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表白页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://img.alicdn.com/tfs/TB1GJzPpYvpK1RjSZPiXXbmwXXa-800-600.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            max-width: 90%;
+            width: 500px;
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            color: #d35400;
+            margin-top: 0;
+            font-size: 28px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .btn {
+            display: block;
+            width: 80%;
+            margin: 20px auto;
+            padding: 15px;
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .art-text-container {
+            margin-top: 30px;
+            display: none;
+            cursor: pointer;
+        }
+        .art-text-btn {
+            display: block;
+            width: 80%;
+            margin: 20px auto;
+            padding: 15px;
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #8e44ad;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: waveText 2s infinite ease-in-out;
+        }
+        .art-text-btn span {
+            display: inline-block;
+            animation: waveLetters 2s infinite ease-in-out;
+        }
+        .art-text-btn span:nth-child(1) { animation-delay: 0.1s; }
+        .art-text-btn span:nth-child(2) { animation-delay: 0.2s; }
+        .art-text-btn span:nth-child(3) { animation-delay: 0.3s; }
+        .art-text-btn span:nth-child(4) { animation-delay: 0.4s; }
+        .art-text-btn span:nth-child(5) { animation-delay: 0.5s; }
+        .art-text-btn span:nth-child(6) { animation-delay: 0.6s; }
+        .art-text-btn span:nth-child(7) { animation-delay: 0.7s; }
+        .art-text-btn span:nth-child(8) { animation-delay: 0.8s; }
+        .art-text-btn span:nth-child(9) { animation-delay: 0.9s; }
+        .art-text-btn span:nth-child(10) { animation-delay: 1.0s; }
+        .art-text-btn span:nth-child(11) { animation-delay: 1.1s; }
+        .art-text-btn span:nth-child(12) { animation-delay: 1.2s; }
+        .art-text-btn span:nth-child(13) { animation-delay: 1.3s; }
+
+        .final-heart-container {
+            margin-top: 30px;
+            display: none;
+            cursor: pointer;
+        }
+
+        @keyframes waveText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes waveLetters {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .prank-text {
+            color: #8e44ad;
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 18px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>🎉 主任宣布：今天全员放假 🎉</h1>
+        <div class="prank-text">这难道真是一个惊喜！</div>
+
+        <button class="btn" onclick="goToLovePage()">A：真好，终于可以松快松快了！</button>
+
+        <button class="btn" onclick="showArtText()">B：逗逗你的呀</button>
+
+        <div class="art-text-container" id="artTextContainer" onclick="showFinalHeart()">
+            <button class="art-text-btn">
+                <span>怎</span><span>么</span><span>可</span><span>能</span><span>是</span>
+                <span>逗</span><span>逗</span><span>你</span><span>的</span><span>呀</span>
+                <span>～</span><span>～</span><span>～</span>
+            </button>
+        </div>
+
+        <div class="final-heart-container" id="finalHeartContainer" onclick="resetPage()">
+            <div style="color: #e74c3c; font-size: 60px; animation: heartbeat 1s infinite; text-shadow: 0 0 10px rgba(231, 76, 60, 0.5); margin-top: 20px;">❤</div>
+        </div>
+    </div>
+
+    <script>
+        function goToLovePage() {
+            // 跳转到新的love_style.html页面
+            window.location.href = "love_style.html";
+        }
+
+        function showArtText() {
+            // 隐藏原始按钮
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.style.display = 'none';
+            });
+
+            // 显示艺术字
+            document.getElementById('artTextContainer').style.display = 'block';
+
+            // 修改标题
+            document.querySelector('h1').textContent = '完蛋了 😜！';
+            document.querySelector('.prank-text').textContent = '捣蛋的心在作祟！';
+        }
+
+        function showFinalHeart() {
+            // 隐藏艺术字 container
+            document.getElementById('artTextContainer').style.display = 'none';
+
+            // 显示最终的心形
+            document.getElementById('finalHeartContainer').style.display = 'block';
+
+            // 添加CSS动画到文档
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes heartbeat {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.2); }
+                    100% { transform: scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // 修改标题
+            document.querySelector('h1').textContent = '原来是个愚人节玩笑 😜';
+            document.querySelector('.prank-text').textContent = '不过我的心意是真的！';
+        }
+
+        function resetPage() {
+            // 重置所有状态
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.style.display = 'block';
+            });
+
+            // 隐藏 all containers
+            document.getElementById('artTextContainer').style.display = 'none';
+            document.getElementById('finalHeartContainer').style.display = 'none';
+
+            // 恢复原始标题和提示文字
+            document.querySelector('h1').textContent = '🎉 主任宣布：今天全员放假 🎉';
+            document.querySelector('.prank-text').textContent = '这难道真是一个惊喜！';
+        }
+    </script>
+</body>
+</html>
